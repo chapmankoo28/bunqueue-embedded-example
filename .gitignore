@@ -1,0 +1,8 @@
+# deps
+node_modules/
+
+# local queue data
+storage/
+
+# local env
+.env

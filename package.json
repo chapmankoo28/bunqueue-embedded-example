@@ -1,0 +1,19 @@
+{
+  "name": "bunqueue-embedded-example",
+  "description": "Background jobs with bunqueue in embedded mode, using Hono and SQLite persistence.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "bun run --hot src/index.ts",
+    "start": "bun src/index.ts"
+  },
+  "dependencies": {
+    "bunqueue": "^2.9.16",
+    "hono": "^4.13.13"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.15",
+    "@types/bun": "latest",
+    "typescript": "^7.0.2"
+  }
+}
