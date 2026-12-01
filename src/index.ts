@@ -1,5 +1,6 @@
 import { shutdownManager } from 'bunqueue/client';
 import { Hono } from 'hono';
+import { registerCrons } from '@/workers/cron';
 import { enqueue } from '@/workers/queue';
 import { startWorker } from '@/workers/workers';
 
@@ -22,6 +23,7 @@ app.get('/health', (c) => c.json({ status: 'ok' }));
 app.notFound((c) => c.text('Not Found.', 404));
 
 const worker = startWorker();
+await registerCrons();
 
 const server = Bun.serve({
   port,
