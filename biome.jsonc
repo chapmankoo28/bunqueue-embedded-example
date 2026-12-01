@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "vcs": {
     "enabled": false,
     "clientKind": "git",
@@ -23,15 +23,6 @@
     "enabled": true,
     "rules": {
       "preset": "recommended",
-      "nursery": {
-        "useSortedClasses": {
-          "level": "warn",
-          "fix": "safe",
-          "options": {
-            "functions": ["cn"]
-          }
-        }
-      },
       "style": {
         "useBlockStatements": "warn",
         "useConsistentMemberAccessibility": "error",
@@ -45,16 +36,7 @@
         "noUnknownAtRules": "error"
       },
       "complexity": { "useArrowFunction": "error" }
-    },
-    "domains": {
-      "react": "recommended",
-      "tailwind": "recommended",
-      "astro": "recommended"
     }
-  },
-  "html": {
-    // enable full Astro support (parsing, linting, formatting)
-    "experimentalFullSupportEnabled": true
   },
   "javascript": {
     "formatter": {
@@ -72,14 +54,6 @@
   "json": {
     "formatter": {
       "trailingCommas": "none"
-    }
-  },
-  "css": {
-    "linter": {
-      "enabled": true
-    },
-    "parser": {
-      "tailwindDirectives": true
     }
   },
   "assist": { "enabled": true, "actions": { "preset": "recommended" } }
