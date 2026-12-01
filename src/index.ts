@@ -1,6 +1,6 @@
 import { shutdownManager } from 'bunqueue/client';
 import { Hono } from 'hono';
-import { reportQueue } from '@/workers/queue';
+import { enqueue } from '@/workers/queue';
 import { startWorker } from '@/workers/workers';
 
 const port = Number(process.env.PORT ?? 3000);
@@ -8,12 +8,12 @@ const port = Number(process.env.PORT ?? 3000);
 const app = new Hono();
 
 app.post('/report', async (c) => {
-  const job = await reportQueue.add('generate-report', { action: 'generate' });
+  const job = await enqueue('report', { sendTo: 'abc@example.com' });
   return c.json({ jobId: job.id, status: 'queued' }, 202);
 });
 
 app.post('/email', async (c) => {
-  const job = await reportQueue.add('send-report-email', { action: 'email' });
+  const job = await enqueue('email', { email: 'abc@example.com' });
   return c.json({ jobId: job.id, status: 'queued' }, 202);
 });
 

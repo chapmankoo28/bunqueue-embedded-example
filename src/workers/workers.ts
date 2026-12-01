@@ -1,21 +1,20 @@
 import { Worker } from 'bunqueue/client';
-import { generateReport, sendReportEmail } from '@/workers/jobs';
-import { queueName, type ReportJob, storageOptions } from '@/workers/queue';
+import { type JobData, type JobName, jobs } from '@/workers/jobs';
+import { queueName, storageOptions } from '@/workers/queue';
 
 export function startWorker() {
-  const worker = new Worker<ReportJob>(
+  const worker = new Worker<JobData[JobName]>(
     queueName,
     async (job) => {
-      switch (job.data.action) {
-        case 'generate':
-          return generateReport();
+      const run = (jobs as unknown as Record<string, (data: unknown) => Promise<unknown>>)[
+        job.name
+      ];
 
-        case 'email':
-          return sendReportEmail();
-
-        default:
-          throw new Error('Unsupported report action');
+      if (!run) {
+        throw new Error(`Unknown job: ${job.name}`);
       }
+
+      return run(job.data);
     },
     {
       ...storageOptions,
